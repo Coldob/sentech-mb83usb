@@ -1,0 +1,11 @@
+[project]
+name = "sentech-mb83usb"
+version = "0.2.0"
+description = "Asynchronous multi-URB Python driver for Sensor Technology (Omron Sentech) STC-MB83USB cameras"
+readme = "README.md"
+license = {text = "Unlicense"}
+requires-python = ">=3.9"
+dependencies = [
+    "libusb1>=3.0.0",
+    "numpy>=1.23.0",
+]
