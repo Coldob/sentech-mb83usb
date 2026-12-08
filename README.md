@@ -3,7 +3,7 @@
 High-speed, zero-drop asynchronous Python driver for legacy **Sensor Technology / Omron Sentech STC-MB83USB** USB 2.0 monochrome industrial cameras—built and verified on **macOS (Apple Silicon)**, with cross-platform `libusb1` support for **Linux (untested)**—with zero kernel modules, virtual machines, or legacy Windows `StCamD.dll` SDKs required.
 
 ## Why This Exists
-Omron Sentech discontinued the USB 2.0 `STC-MB` series and removed its legacy StandardSDK from their public downloads page, leaving macOS and modern Linux users without native drivers. Modeled directly after Sentech's official `stcam_dd` Linux kernel driver, this library uses `libusb1`'s asynchronous multi-URB transfer ring (`8 × 262,144`-byte queued buffers) to stream full `1024 × 768` 8-bit grayscale NumPy frames at **~29.15 FPS** with microsecond-accurate hardware completion timestamps.
+Omron Sentech never released an official macOS driver for the USB 2.0 `STC-MB` series. Modeled after Sentech's official `stcam_dd` protocol, this library runs entirely in user space via `libusb1`'s asynchronous multi-URB transfer ring (`8 × 262,144`-byte queued buffers) to stream full `1024 × 768` 8-bit grayscale NumPy frames at **~29.15 FPS** with microsecond-accurate hardware completion timestamps.
 
 ## Platform Support
 * **macOS (Apple Silicon):** Tested and verified (`~29.15 FPS`, zero dropped frames).
@@ -30,9 +30,14 @@ sudo apt update && sudo apt install -y libusb-1.0-0
 *(Linux users will likely need to add a udev rule for `ATTRS{idVendor}=="1421"` to access the USB device without `sudo`.)*
 
 ### 2. Install the Python Package
-Clone this repository and install it via `pip`:
+Install directly from GitHub via `pip`:
 ```bash
-git clone https://github.com<your-username>/sentech-mb83usb.git
+pip install "git+https://github.com/Coldob/sentech-mb83usb"
+```
+
+Or clone the repository locally to run the examples:
+```bash
+git clone https://github.com/Coldob/sentech-mb83usb
 cd sentech-mb83usb
 pip install -e ".[examples]"
 ```
